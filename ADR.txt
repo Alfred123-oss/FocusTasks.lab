@@ -1,0 +1,20 @@
+ADR: Closure-based client store for FocusTasks
+
+Status: Accepted
+Date: 2025-10-19
+
+Context:
+- Small single-page task app that must persist in localStorage.
+- Requirements: no global mutable state, clear API, testability.
+
+Decision:
+- Implement a createStore(storageKey) factory that returns { add, toggle, remove, list }.
+- Keep internal tasks array in closure (not exported).
+- Persist to localStorage on every mutation under key "focustasks_<SID4>".
+
+Consequences:
+- Advantages: encapsulation, prevents accidental mutation, easier to test, deterministic API.
+- Disadvantages: single-tab direct mutation is not propagated automatically to other tabs (would require BroadcastChannel or storage event, out of scope).
+
+Notes:
+- Storage key includes SID4 for personalization and to avoid collisions across students.

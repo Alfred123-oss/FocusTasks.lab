@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FocusTasks 0159</title> 
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="title-wrap">
+      <h1 id="app-title">FocusTasks <span id="sid4">0159</span></h1>
+      <p class="subtitle">A tiny accessible task manager</p>
+    </div>
+    <div id="analytics" aria-live="polite" class="analytics">Active: 0 · Done: 0 · Done %: 0.0%</div>
+  </header>
+
+  <main id="app" class="container" role="main">
+    <section class="panel add-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add task</h2>
+      <form id="add-form" novalidate>
+        <label for="task-input">New task</label>
+        <input id="task-input" name="title" type="text" autocomplete="off" required aria-describedby="error" />
+        <div id="error" class="error" aria-live="assertive"></div>
+        <div class="controls">
+          <button type="submit" class="btn primary">Add</button>
+          <button type="button" id="reset-all" class="btn">Clear Done</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="lists" id="lists">
+      <div class="panel list-panel" id="active-panel" aria-labelledby="active-heading">
+        <h2 id="active-heading">Active</h2>
+        <div class="list-wrapper" id="active-list" role="list" aria-label="Active tasks"></div>
+      </div>
+
+      <div class="panel list-panel" id="done-panel" aria-labelledby="done-heading">
+        <h2 id="done-heading">Done</h2>
+        <div class="list-wrapper" id="done-list" role="list" aria-label="Completed tasks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small>FocusTasks - demo (Alfred Giranyutha-0159)</small>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
